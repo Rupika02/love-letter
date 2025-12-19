@@ -1,0 +1,145 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Dancing Script", cursive;
+}
+
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(to right, #ffdde1, #ee9ca7);
+}
+
+.container{
+  width:min(640px, 94vw);
+  text-align:center;
+  padding: 28px 18px;
+}
+
+.title{
+  font-size: 44px;
+  color:#7a1f2a;
+  margin-bottom: 6px;
+}
+
+.subtitle{
+  font-size: 20px;
+  color:#7a1f2a;
+  opacity: 0.85;
+  margin-bottom: 22px;
+}
+
+/* ENVELOPE (TALLER THAN LETTER) */
+.envelope{
+  position:relative;
+  width: 420px;
+  height: 340px;              /* ✅ taller envelope */
+  margin: 0 auto 18px auto;
+  border-radius: 20px;
+  background:#f08080;
+  overflow: visible;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.15);
+}
+
+/* Envelope front */
+.front{
+  position:absolute;
+  inset:0;
+  background:#fa8072;
+  border-radius: 20px;
+  z-index:3;
+}
+
+/* PHOTO */
+.photo-wrap{
+  position:absolute;
+  top:18px;
+  left:18px;
+  right:18px;
+  height:180px;
+  border-radius:16px;
+  overflow:hidden;
+  z-index:4;
+  box-shadow:0 10px 22px rgba(0,0,0,0.18);
+}
+
+.photo{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.photo-overlay{
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  padding:10px 12px;
+  font-size:20px;
+  color:white;
+  text-shadow:0 2px 8px rgba(0,0,0,0.35);
+  background: linear-gradient(to top, rgba(0,0,0,0.45), transparent);
+}
+
+/* LETTER (SHORTER + MORE PADDING) */
+.letter{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  width:90%;
+  height:260px;               /* ✅ shorter than envelope */
+  background:#fff;
+  border-radius:16px;
+  padding:28px 30px 40px;     /* ✅ emoji-safe padding */
+  z-index:2;
+  transition: top 0.55s ease, z-index 0.1s linear;
+  box-shadow:0 12px 28px rgba(0,0,0,0.15);
+}
+
+.letter p{
+  font-size:18px;
+  color:#3b3b3b;
+  line-height:1.45;
+}
+
+/* STATES */
+.envelope.close .letter{
+  top:38px;                   /* sits well inside envelope */
+}
+
+.envelope.open .letter{
+  top:-230px;                 /* slides fully out, no clash */
+  z-index:10;
+}
+
+/* BUTTONS */
+.buttons{
+  display:flex;
+  gap:12px;
+  justify-content:center;
+  margin-top:14px;
+}
+
+button{
+  padding:12px 22px;
+  border:none;
+  border-radius:12px;
+  background:#ff6f91;
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#ff4f7a;
+}
+
+.footer{
+  margin-top:16px;
+  font-size:18px;
+  color:#7a1f2a;
+  opacity:0.9;
+}
